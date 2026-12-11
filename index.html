@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>CBS printlab – infographic</title>
+<meta name="claude:search" content="Infographic in poster-stijl met de resultaten van een studentenbevraging over het printlab van het vak CBS: gebruik met mensenicoontjes, concentrische cirkels, scores op ondersteuning, docenten, tijd, ruimte, prijs en tevredenheid, en aanbevelingen. Oranje en turquoise op lichtgrijs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#ececec;--ink:#1a1a1a;--mut:#6f6f6f;--or:#ff5a1f;--te:#2fd0c4;--gr:#a9a9a9;--rule:#1a1a1a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181818;--ink:#f1f1f1;--mut:#9a9a9a;--gr:#5a5a5a;--rule:#f1f1f1}}
+:root[data-theme="dark"]{--bg:#181818;--ink:#f1f1f1;--mut:#9a9a9a;--gr:#5a5a5a;--rule:#f1f1f1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.25}
+main{max-width:860px;margin:0 auto;padding:28px 20px 48px}
+.l{font-weight:300}.b{font-weight:800}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;min-height:340px}
+.hero h1{margin:0;font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:-.04em;line-height:.95}
+.rule{border-top:2px solid var(--rule);width:100%;margin:22px 0 10px}
+.small{font-size:.8rem;color:var(--mut)}
+svg.circ{width:100%;height:auto;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){svg.circ{mix-blend-mode:screen}}
+.cap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.cap h3{margin:0 0 4px;font-size:1.05rem;font-weight:300}.cap h3 b{display:block;font-weight:800}
+.or{color:var(--or)}.te{color:var(--te)}
+.sec{margin-top:54px}
+.sec h2{margin:0;font-size:2rem;letter-spacing:-.03em;line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:6px}
+.big{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{font-size:1rem;font-weight:300;color:var(--ink)}
+.pic{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:8px 4px;margin:18px 0 8px}
+.pic svg{width:100%;height:46px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.row{margin:18px 0 0}
+.row .t{display:flex;justify-content:space-between;gap:10px;font-size:1rem}
+.row .t span{font-weight:300}.row .t b{font-weight:800;white-space:nowrap}
+.bar{height:12px;background:var(--gr);margin:6px 0 3px;opacity:.9;border-radius:6px;overflow:hidden}
+.bar div{height:100%;border-radius:6px}
+.ends{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut)}
+.days{display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:16px}
+.days div{flex:1;text-align:center;font-size:.8rem;color:var(--mut)}
+.days span{display:block;background:var(--te);border-radius:50% 50% 0 0/ 30% 30% 0 0;margin-bottom:5px}
+.q{margin:16px 0;padding-left:14px;border-left:5px solid var(--or);font-weight:300;font-size:1.02rem}
+.q:nth-child(even){border-color:var(--te)}
+@media (max-width:620px){.hero,.two,.cap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute"><symbol id="p" viewBox="0 0 12 26"><circle cx="6" cy="3.2" r="3"/><rect x="1" y="7.5" width="10" height="9.5" rx="3.5"/><rect x="2.2" y="14" width="3.4" height="11.5" rx="1.6"/><rect x="6.4" y="14" width="3.4" height="11.5" rx="1.6"/></symbol></svg>
+
+<div class="hero">
+<div><h1 class="l">printlab</h1><h1 class="b">feedback</h1>
+<div class="rule" style="width:70%"></div>
+<div class="l" style="font-size:1.2rem">wat studenten vonden van het <b class="b">printlab in CBS</b></div>
+<p class="small" id="stamp"></p></div>
+<svg class="circ" id="circ" viewBox="0 0 400 380"></svg>
+</div>
+<div class="cap">
+<div><div class="rule" style="margin-top:4px"></div><h3>studenten zijn tevreden<b class="te" id="tv"></b></h3><div class="small">grootte van de turquoise cirkel = tevredenheid</div></div>
+<div><div class="rule" style="margin-top:4px"></div><h3>maar er zijn te weinig docenten<b class="or" id="dc"></b></h3><div class="small">grootte van de oranje cirkel = tekort aan docenten</div></div>
+</div>
+
+<div class="sec"><div class="rule"></div>
+<h2><span class="l">de</span><br><span class="b">gebruikers</span></h2>
+<div class="two">
+<div><div class="big or" id="nGebr"></div><div class="l">groepen gebruikten het printlab</div></div>
+<div><div class="big te" id="nTot"></div><div class="l">antwoorden in totaal</div></div>
+</div>
+<div class="pic" id="pic"></div>
+<div class="leg" id="leg"></div></div>
+
+<div class="sec"><div class="rule"></div>
+<h2><span class="l">hoe scoort</span><br><span class="b">het printlab?</span></h2>
+<p class="small">gemiddelde van de gebruikers, op 5 · <b class="te">turquoise</b> = goed, <b class="or">oranje</b> = aandachtspunt</p>
+<div id="bars"></div></div>
+
+<div class="sec"><div class="rule"></div>
+<h2><span class="l">namiddagen</span><br><span class="b">in het lab</span></h2>
+<div class="days" id="days"></div>
+<p class="small" id="dagenAvg"></p>
+<div class="two" id="yn" style="margin-top:20px"></div></div>
+
+<div class="sec"><div class="rule"></div>
+<h2><span class="l">wat studenten</span><br><span class="b">aanbevelen</span></h2>
+<div id="quotes" style="margin-top:14px"></div></div>
+<div style="margin-top:44px;padding:20px 22px;background:rgba(217,40,40,.12);border-left:8px solid #d92b2b"><h2 style="margin:0 0 8px;font-size:1.5rem;letter-spacing:-.03em;color:#d92b2b"><span class="l">bemer</span><span class="b">kingen</span></h2><ul style="margin:0;padding-left:18px;font-weight:300;font-size:1.02rem"><li>Veel toegang verleend tot studenten tijdens andere lessen wanneer ik aanwezig was in het lab (Print 3, Creative Print …)</li></ul></div>
+<p class="small" style="margin-top:36px">groepsnummers zijn weggelaten</p>
+</main>
+<script>
+const UPDATED="11 december 2026 · 21 antwoorden";
+const D=[
+{u:"NEE"},
+{u:"PROMO",g:"NVT",a:"NVT",aanbod:3,onder:3,docent:1,tijd:2,dagen:5,ruimte:1,prijs:2,tevr:3,tip:"Meer docenten inschakelen om te helpen"},
+{u:"NEE"},
+{u:"PRODUCT",kennis:2,g:"NEE",a:"NEE",vrees:1,kwal:2,aanbod:5,onder:2,docent:1,tijd:5,dagen:3,ruimte:4,prijs:2,tevr:4,tip:"Meerdere leerkrachten in het lokaal aanwezig!"},
+{u:"PROMO",kennis:2,g:"NEE",a:"NEE",vrees:1,kwal:1,aanbod:5,docent:5,tijd:5,dagen:1,ruimte:5,prijs:1,tevr:4},
+{u:"PRODUCT",kennis:4,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:3,onder:3,docent:2,tijd:2,dagen:4,ruimte:2,prijs:1,tevr:4,tip:"Een extra docent zou meer ademruimte geven en we zouden sneller geholpen kunnen worden. Vaak stond het printlab bomvol en was er weinig plaats om te werken. Ook het printen in kleur was niet accuraat, waardoor we niet op de verwachte kwaliteit konden vertrouwen. Ann heeft ons wel zeer goed geholpen en steeds nieuwe tips en ideeën gegeven."},
+{u:"NEE"},
+{u:"PRODUCT",kennis:4,g:"NEE",a:"JA",vrees:1,kwal:3,aanbod:3,onder:2,docent:1,tijd:4,dagen:5,ruimte:3,prijs:1,tevr:4,tip:"Meer docenten inschakelen. Werken met strikte tijdsloten, zodat de docent niet met meerdere groepen tegelijk bezig hoeft te zijn."},
+{u:"PRODUCT",kennis:5,g:"NVT",a:"NEE",vrees:2,kwal:2,aanbod:5,onder:4,docent:2,tijd:4,dagen:6,ruimte:3,prijs:1,tevr:4,tip:"Het zou handig zijn om volgend jaar 2 docenten in te zetten. Veel mensen hadden vragen en dit was veel werk voor 1 docent, vinden wij. (PMT-studenten staan natuurlijk ook open om medeleerlingen te helpen met de printers.)"},
+{u:"NEE"},
+{u:"PRODUCT",kennis:1,g:"NVT",a:"NEE",vrees:2,kwal:2,aanbod:5,onder:4,docent:2,tijd:2,dagen:5,ruimte:2,prijs:1,tevr:4,tip:"Soms heb je gewoon totaal geen idee hoe je kan beginnen en is het maar een korte, simpele uitleg. Misschien kan dat door een printstudente snel uitgelegd worden, of op andere manieren…"},
+{u:"PRODUCT",kennis:2,g:"NEE",a:"NEE",vrees:1,kwal:1,aanbod:5,onder:3,docent:3,tijd:5,dagen:5,ruimte:4,prijs:3,tevr:4},
+{u:"PROMO",kennis:2,g:"NVT",a:"NVT",vrees:3,kwal:3,aanbod:4,onder:3,docent:1,tijd:2,dagen:6,ruimte:1,prijs:3,tevr:2,tip:"Meer docenten"},
+{u:"PRODUCT",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:2,aanbod:5,onder:3,docent:1,tijd:1,dagen:8,ruimte:3,prijs:2,tevr:4,tip:"De productie verliep voor ons over het algemeen vrij vlot in het Printlab. Door de drukte moesten we echter regelmatig aanschuiven, waardoor we veel tijd verloren. Ann heeft ons steeds enorm goed geholpen, maar gezien het grote aantal leerlingen en groepen is er nood aan een extra leerkracht. Ook een betere spreiding van de werkuren zou de drukte en lange wachttijden kunnen vermijden."},
+{u:"PRODUCT",kennis:5,g:"NEE",a:"NVT",vrees:1,kwal:2,aanbod:4,onder:3,docent:1,tijd:3,dagen:3,ruimte:1,prijs:3,tevr:3,tip:"Meer ruimte en tijd in het printlab. En meer begeleiding (al is dit voor ons PMT-studenten minder nodig)."},
+{u:"PRODUCT",kennis:5,g:"NEE",a:"NEE",vrees:1,kwal:1,aanbod:4,onder:4,docent:2,tijd:3,dagen:4,ruimte:1,prijs:2,tevr:4,tip:"Extra printdocent. Ann had veel studenten en wist soms niet waar te beginnen. Dit zou voor haar ook een opluchting zijn."},
+{u:"PRODUCT",kennis:2,g:"NEE",a:"NEE",vrees:3,kwal:1,aanbod:3,onder:2,docent:3,tijd:4,dagen:5,ruimte:2,prijs:2,tevr:4},
+{u:"NEE"},
+{u:"PROMO",kennis:3,g:"NVT",a:"NVT",vrees:1,aanbod:5,onder:3,docent:2,tijd:2,dagen:4,ruimte:4,tevr:4},
+{u:"PROMO",kennis:3,g:"NVT",a:"NVT",vrees:4,kwal:3,aanbod:5,onder:2,docent:1,tijd:1,dagen:3,ruimte:3,prijs:3,tevr:3,tip:"Tijdsloten opvolgen zoals aangegeven. Je verliest heel veel tijd met wachten op een docent, dus misschien meer docenten aanwezig."},
+{u:"PRODUCT",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:5,onder:4,docent:2,tijd:2,dagen:6,ruimte:1,prijs:3,tevr:4,tip:"Een extra leerkracht en meer werkruimte voorzien."}
+];
+const Q=[
+["aanbod","Het aanbod aan technieken is voldoende","1 = meer technieken nodig","5 = voldoet aan al mijn noden",1],
+["onder","Ik werd voldoende ondersteund","1 = alles zelf oplossen","5 = vragen vlot beantwoord",1],
+["docent","Er zijn voldoende docenten aanwezig","1 = te weinig","5 = alles onder controle",1],
+["tijd","Genoeg tijd binnen de voorziene uren","1 = tijd tekort","5 = voldoende tijd",1],
+["ruimte","Voldoende ruimte om te werken","1 = te weinig ruimte","5 = voldoende ruim",1],
+["kennis","Ik voelde me sterk genoeg om te starten","1 = te weinig kennis","5 = voldoende sterk",1],
+["prijs","Wat ik betaalde vind ik …","1 = vrij goedkoop","5 = duur voor wat het is",0],
+["vrees","Vrees voor het niet-slagen van mijn product","1 = geen vrees","5 = sterke vrees",0],
+["kwal","Twijfels over kwaliteit / verkoopbaarheid","1 = geen","5 = toch wel vragen",0],
+["tevr","Algemene tevredenheid","1 = niet tevreden","5 = zeer tevreden",1]
+];
+const $=id=>document.getElementById(id);
+const avg=k=>{const v=D.map(r=>r[k]).filter(x=>typeof x==="number");return v.length?{m:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=n=>n.toFixed(1).replace(".",",");
+const OR="#ff5a1f",TE="#2fd0c4",GR="#a9a9a9";
+$("stamp").textContent="bijgewerkt: "+UPDATED;
+const tv=avg("tevr").m,dc=avg("docent").m;
+$("tv").textContent=fmt(tv)+" / 5";$("dc").textContent=fmt(dc)+" / 5";
+// concentric circles
+const ns="http://www.w3.org/2000/svg";
+function rings(cx,cy,R,c){for(let i=0;i<9;i++){const e=document.createElementNS(ns,"circle");e.setAttribute("cx",cx);e.setAttribute("cy",cy);e.setAttribute("r",R*(1-i/9));e.setAttribute("fill",c);e.setAttribute("opacity",.2+i*.04);$("circ").append(e)}}
+rings(135,235,70+tv/5*90,TE);
+rings(250,150,70+(5-dc)/4*90,OR);
+const gebr=D.filter(r=>r.u!=="NEE").length;
+$("nGebr").textContent=gebr;$("nTot").textContent=D.length;
+// pictograms
+const seg=[["NEE","niet gebruikt",GR],["PROMO","enkel promotioneel drukwerk",TE],["PRODUCT","(deels) verkoopproduct",OR]];
+seg.forEach(([k,l,c])=>{const n=D.filter(r=>r.u===k).length;for(let i=0;i<n;i++){const s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 12 26");s.style.fill=c;const u=document.createElementNS(ns,"use");u.setAttribute("href","#p");s.append(u);$("pic").append(s)}const sp=el("span");const d=el("i");d.style.background=c;sp.append(d,l+" ("+n+")");$("leg").append(sp)});
+// bars
+Q.forEach(([k,l,lo,hi,pos])=>{const a=avg(k);if(!a)return;const s=pos?a.m:6-a.m;const c=s>=3.5?TE:OR;const r=el("div","row"),t=el("div","t");t.append(el("span",null,l),el("b",null,fmt(a.m)+" · n="+a.n));const b=el("div","bar"),f=el("div");f.style.cssText="width:"+(a.m/5*100)+"%;background:"+c;b.append(f);const e=el("div","ends");e.append(el("span",null,lo),el("span",null,hi));r.append(t,b,e);$("bars").append(r)});
+// days
+for(let i=1;i<=8;i++){const c=D.filter(r=>r.dagen===i).length;const d=el("div");const s=el("span");s.style.height=(c*24)+"px";d.append(s,document.createTextNode(i+"×"+(c?" ("+c+")":"")));$("days").append(d)}
+$("dagenAvg").textContent="gemiddeld "+fmt(avg("dagen").m)+" namiddagen per groep";
+[["g","werd geweigerd in het lab"],["a","zou nu een andere optie kiezen"]].forEach(([k,l])=>{const v=D.map(r=>r[k]).filter(Boolean);const c=el("div");const j=v.filter(x=>x==="JA").length,n=v.filter(x=>x==="NEE").length;const b=el("div","big "+(j?"or":"te"),j+" ja · "+n+" nee");c.append(b,el("div","l",l));$("yn").append(c)});
+D.filter(r=>r.tip).forEach(r=>$("quotes").append(el("div","q","“"+r.tip+"”")));
+</script>
+</body>
+</html>
