@@ -73,6 +73,10 @@ svg.circ{width:100%;height:auto;mix-blend-mode:multiply}
 <div class="leg" id="leg"></div></div>
 
 <div class="sec"><div class="rule"></div>
+<h2><span class="l">gegenereerde</span><br><span class="b">inkomsten</span></h2>
+<div class="two" style="align-items:end"><div class="big or" id="inkomsten" style="font-size:clamp(3rem,12vw,5.5rem)"></div><div class="l">terugbetaling voor geleverde diensten van het printlab</div></div></div>
+
+<div class="sec"><div class="rule"></div>
 <h2><span class="l">hoe scoort</span><br><span class="b">het printlab?</span></h2>
 <p class="small">gemiddelde van de gebruikers, op 5 · <b class="te">turquoise</b> = goed, <b class="or">oranje</b> = aandachtspunt</p>
 <div id="bars"></div></div>
@@ -86,11 +90,11 @@ svg.circ{width:100%;height:auto;mix-blend-mode:multiply}
 <div class="sec"><div class="rule"></div>
 <h2><span class="l">wat studenten</span><br><span class="b">aanbevelen</span></h2>
 <div id="quotes" style="margin-top:14px"></div></div>
-<div style="margin-top:44px;padding:20px 22px;background:rgba(217,40,40,.12);border-left:8px solid #d92b2b"><h2 style="margin:0 0 8px;font-size:1.5rem;letter-spacing:-.03em;color:#d92b2b"><span class="l">bemer</span><span class="b">kingen</span></h2><ul style="margin:0;padding-left:18px;font-weight:300;font-size:1.02rem"><li>Veel toegang verleend tot studenten tijdens andere lessen wanneer ik aanwezig was in het lab (Print 3, Creative Print …)</li></ul></div>
-<p class="small" style="margin-top:36px">groepsnummers zijn weggelaten</p>
+
+<p class="small" style="margin-top:36px">groepsnummers zijn enkel vermeld waar het gevraagd werd</p>
 </main>
 <script>
-const UPDATED="11 december 2026 · 21 antwoorden";
+const UPDATED="11 december 2026 · 36 antwoorden";
 const D=[
 {u:"NEE"},
 {u:"PROMO",g:"NVT",a:"NVT",aanbod:3,onder:3,docent:1,tijd:2,dagen:5,ruimte:1,prijs:2,tevr:3,tip:"Meer docenten inschakelen om te helpen"},
@@ -99,7 +103,7 @@ const D=[
 {u:"PROMO",kennis:2,g:"NEE",a:"NEE",vrees:1,kwal:1,aanbod:5,docent:5,tijd:5,dagen:1,ruimte:5,prijs:1,tevr:4},
 {u:"PRODUCT",kennis:4,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:3,onder:3,docent:2,tijd:2,dagen:4,ruimte:2,prijs:1,tevr:4,tip:"Een extra docent zou meer ademruimte geven en we zouden sneller geholpen kunnen worden. Vaak stond het printlab bomvol en was er weinig plaats om te werken. Ook het printen in kleur was niet accuraat, waardoor we niet op de verwachte kwaliteit konden vertrouwen. Ann heeft ons wel zeer goed geholpen en steeds nieuwe tips en ideeën gegeven."},
 {u:"NEE"},
-{u:"PRODUCT",kennis:4,g:"NEE",a:"JA",vrees:1,kwal:3,aanbod:3,onder:2,docent:1,tijd:4,dagen:5,ruimte:3,prijs:1,tevr:4,tip:"Meer docenten inschakelen. Werken met strikte tijdsloten, zodat de docent niet met meerdere groepen tegelijk bezig hoeft te zijn."},
+{u:"PRODUCT",kennis:4,g:"NEE",a:"JA",grp:"23",vrees:1,kwal:3,aanbod:3,onder:2,docent:1,tijd:4,dagen:5,ruimte:3,prijs:1,tevr:4,tip:"Meer docenten inschakelen. Werken met strikte tijdsloten, zodat de docent niet met meerdere groepen tegelijk bezig hoeft te zijn."},
 {u:"PRODUCT",kennis:5,g:"NVT",a:"NEE",vrees:2,kwal:2,aanbod:5,onder:4,docent:2,tijd:4,dagen:6,ruimte:3,prijs:1,tevr:4,tip:"Het zou handig zijn om volgend jaar 2 docenten in te zetten. Veel mensen hadden vragen en dit was veel werk voor 1 docent, vinden wij. (PMT-studenten staan natuurlijk ook open om medeleerlingen te helpen met de printers.)"},
 {u:"NEE"},
 {u:"PRODUCT",kennis:1,g:"NVT",a:"NEE",vrees:2,kwal:2,aanbod:5,onder:4,docent:2,tijd:2,dagen:5,ruimte:2,prijs:1,tevr:4,tip:"Soms heb je gewoon totaal geen idee hoe je kan beginnen en is het maar een korte, simpele uitleg. Misschien kan dat door een printstudente snel uitgelegd worden, of op andere manieren…"},
@@ -112,7 +116,22 @@ const D=[
 {u:"NEE"},
 {u:"PROMO",kennis:3,g:"NVT",a:"NVT",vrees:1,aanbod:5,onder:3,docent:2,tijd:2,dagen:4,ruimte:4,tevr:4},
 {u:"PROMO",kennis:3,g:"NVT",a:"NVT",vrees:4,kwal:3,aanbod:5,onder:2,docent:1,tijd:1,dagen:3,ruimte:3,prijs:3,tevr:3,tip:"Tijdsloten opvolgen zoals aangegeven. Je verliest heel veel tijd met wachten op een docent, dus misschien meer docenten aanwezig."},
-{u:"PRODUCT",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:5,onder:4,docent:2,tijd:2,dagen:6,ruimte:1,prijs:3,tevr:4,tip:"Een extra leerkracht en meer werkruimte voorzien."}
+{u:"PRODUCT",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:5,onder:4,docent:2,tijd:2,dagen:6,ruimte:1,prijs:3,tevr:4,tip:"Een extra leerkracht en meer werkruimte voorzien."},
+{u:"PROMO",kennis:4,g:"NVT",a:"NVT",vrees:1,kwal:2,aanbod:3,onder:3,docent:2,tijd:4,dagen:5,ruimte:1,prijs:2,tevr:3},
+{u:"NEE"},
+{u:"NEE",g:"JA",grp:"18"},
+{u:"PROMO",kennis:2,g:"NVT",a:"NEE",vrees:1,kwal:3,aanbod:1,onder:3,docent:1,tijd:3,dagen:1,ruimte:3,prijs:2,tevr:3,tip:"Meer docenten in het printlab zou best beter zijn voor meer studenten te kunnen sturen die echt geen ervaring hebben met dit."},
+{u:"PRODUCT",kennis:3,g:"NVT",a:"NEE",vrees:3,kwal:2,aanbod:4,onder:3,docent:2,tijd:1,dagen:6,ruimte:5,prijs:1,tevr:4,tip:"Misschien meer docenten die kunnen ondersteunen en ook een print guide voor elke machine, zodat iedereen deftig zijn files printklaar zou kunnen zetten. Voor velen van CMD was dit nog moeilijk, wij hadden een print media student ook advies gevraagd buiten de docent maar soms waren er nog problemen."},
+{u:"PRODUCT",kennis:5,g:"NEE",a:"JA",grp:"13",vrees:1,kwal:2,aanbod:5,onder:3,docent:5,tijd:4,dagen:4,ruimte:3,prijs:3,tevr:4},
+{u:"PRODUCT",kennis:3,g:"JA",a:"NVT",grp:"5",vrees:5,kwal:2,aanbod:2,onder:3,docent:2,tijd:3,dagen:3,ruimte:3,prijs:3,tevr:3,tip:"Ik zou misschien de volgende keer een soort schuifsysteem maken aan de Kongsberg. Want we moesten vaak lang wachten omdat één groep alles in één keer begon te snijden waardoor we niet genoeg tijd hadden om alles te maken. Ik zou ook een extra docent in het printlab proberen te zetten om het stressniveau van iedereen een beetje naar beneden te halen."},
+{u:"PRODUCT",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:3,aanbod:4,onder:4,docent:3,tijd:4,dagen:5,ruimte:3,prijs:3,tevr:4,tip:"Het werkgebied kan worden uitgebreid."},
+{u:"NEE"},
+{u:"PRODUCT",kennis:1,g:"NEE",a:"JA",grp:"1",vrees:2,kwal:4,aanbod:5,onder:2,docent:1,tijd:1,dagen:5,ruimte:1,prijs:2,tevr:2,tip:"Ann is heel vriendelijk en behulpzaam maar heeft echt te veel werk om iedereen te kunnen helpen. De organisatie verliep niet vlot en we zijn vaak naar het lab gegaan zonder iets te kunnen doen wegens wachtlijsten en te weinig hulp."},
+{u:"NEE"},
+{u:"PROMO",kennis:2,g:"NEE",a:"NEE",vrees:2,kwal:5,aanbod:5,onder:5,docent:1,tijd:4,dagen:3,ruimte:1,prijs:3,tevr:3},
+{u:"PRODUCT",g:"NVT",a:"NVT",vrees:1,kwal:3,aanbod:5,onder:5,docent:4,tijd:4,dagen:3,ruimte:4,prijs:2,tevr:4,tip:"Alles was in orde, het enige dat voor ons wat lastig was was de kleuren die niet werkte. Dit is niet de fout van de docent ofzo maar dit probleem heeft er wel voor gezorgt dat we heel wat drukwerk hebben moeten wegsmijten omdat de kleuren niet goed waren."},
+{u:"PROMO",kennis:3,g:"NEE",a:"NEE",vrees:1,kwal:1,aanbod:5,onder:5,docent:2,tijd:4,dagen:5,ruimte:4,prijs:3,tevr:5,tip:"Ik had het gevoel dat er te weinig docenten waren om een goede service te bieden, omdat we met veel waren."},
+{u:"PRODUCT",kennis:4,g:"NEE",a:"NEE",vrees:5,kwal:2,aanbod:4,onder:5,docent:4,tijd:1,dagen:8,ruimte:3,prijs:1,tevr:3,tip:"In het printlab zijn er veel groepen die gebruik maken van dezelfde toestellen waardoor er lange wachttijden ontstaan. Het is begrijpelijk dat extra machines geen optie is, maar een betere regeling van welke groepen wanneer kunnen komen zou ervoor kunnen zorgen dat iedereen minder lang moet wachten en zijn tijd efficiënter kan invullen. Bovendien zorgt de hoeveelheid groepen die gebruik maken van het lab ervoor dat 1 namiddag niet voldoende is om de productie op het gegeven aantal weken af te werken. Ook fijn vele machines in het begin complex om mee te werken. Een extra docent aanwezig tijdens deze lessen zou het beantwoorden van vragen net iets vlotter kunnen laten verlopen. De begeleiding die werd gegeven was wel zeer goed, dit mag ook zeker gezegd worden!"}
 ];
 const Q=[
 ["aanbod","Het aanbod aan technieken is voldoende","1 = meer technieken nodig","5 = voldoet aan al mijn noden",1],
@@ -139,6 +158,8 @@ const ns="http://www.w3.org/2000/svg";
 function rings(cx,cy,R,c){for(let i=0;i<9;i++){const e=document.createElementNS(ns,"circle");e.setAttribute("cx",cx);e.setAttribute("cy",cy);e.setAttribute("r",R*(1-i/9));e.setAttribute("fill",c);e.setAttribute("opacity",.2+i*.04);$("circ").append(e)}}
 rings(135,235,70+tv/5*90,TE);
 rings(250,150,70+(5-dc)/4*90,OR);
+const INKOMSTEN=1435; // bedrag in euro, hier aanpassen
+$("inkomsten").textContent="€ "+INKOMSTEN.toLocaleString("nl-BE");
 const gebr=D.filter(r=>r.u!=="NEE").length;
 $("nGebr").textContent=gebr;$("nTot").textContent=D.length;
 // pictograms
@@ -149,7 +170,7 @@ Q.forEach(([k,l,lo,hi,pos])=>{const a=avg(k);if(!a)return;const s=pos?a.m:6-a.m;
 // days
 for(let i=1;i<=8;i++){const c=D.filter(r=>r.dagen===i).length;const d=el("div");const s=el("span");s.style.height=(c*24)+"px";d.append(s,document.createTextNode(i+"×"+(c?" ("+c+")":"")));$("days").append(d)}
 $("dagenAvg").textContent="gemiddeld "+fmt(avg("dagen").m)+" namiddagen per groep";
-[["g","werd geweigerd in het lab"],["a","zou nu een andere optie kiezen"]].forEach(([k,l])=>{const v=D.map(r=>r[k]).filter(Boolean);const c=el("div");const j=v.filter(x=>x==="JA").length,n=v.filter(x=>x==="NEE").length;const b=el("div","big "+(j?"or":"te"),j+" ja · "+n+" nee");c.append(b,el("div","l",l));$("yn").append(c)});
+[["g","werd geweigerd in het lab"],["a","zou nu een andere optie kiezen"]].forEach(([k,l])=>{const v=D.map(r=>r[k]).filter(Boolean);const c=el("div");const j=v.filter(x=>x==="JA").length,n=v.filter(x=>x==="NEE").length;const b=el("div","big "+(j?"or":"te"),j+" ja · "+n+" nee");c.append(b,el("div","l",l));const who=D.filter(r=>r[k]==="JA"&&r.grp).map(r=>"groep "+r.grp);if(who.length)c.append(el("div","b",who.join(", ")));$("yn").append(c)});
 D.filter(r=>r.tip).forEach(r=>$("quotes").append(el("div","q","“"+r.tip+"”")));
 </script>
 </body>
